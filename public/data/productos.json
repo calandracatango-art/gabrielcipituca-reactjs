@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "nombre": "Pack Inicial Guitarra",
+    "descripcion": "4 clases individuales para arrancar de cero.",
+    "descripcionLarga": "Este pack está diseñado para quienes quieren dar sus primeros pasos en la guitarra de forma sólida. Incluye 4 clases personalizadas donde aprenderás desde la postura correcta y afinación, hasta los primeros acordes y ritmos básicos para tocar tus canciones favoritas desde el primer mes.",
+    "precio": 80000,
+    "categoria": "principiante",
+    "img": "/imagenes/clases presenciales.jpg"
+  },
+  {
+    "id": 2,
+    "nombre": "Armonía para Todos",
+    "descripcion": "Libro digital y clases de teoría.",
+    "descripcionLarga": "Un material completo que desmitifica la teoría musical. Este pack incluye mi libro digital con explicaciones claras, ejercicios prácticos y sesiones de acompañamiento para que entiendas cómo se construye la música que escuchas y puedas aplicarla a tus propias composiciones o arreglos.",
+    "precio": 35000,
+    "categoria": "teoria",
+    "img": "/imagenes/ArmoniaParaTodos_TAPA.jpg"
+  },
+  {
+    "id": 3,
+    "nombre": "Clases Online",
+    "descripcion": "Desde cualquier parte del mundo vía Zoom.",
+    "descripcionLarga": "No importa dónde estés, llevamos el aprendizaje de música a tu casa. Estas clases por Zoom ofrecen la misma calidad y atención personalizada que las presenciales, utilizando herramientas digitales para compartir partituras, audios y ejercicios en tiempo real.",
+    "precio": 25000,
+    "categoria": "online",
+    "img": "/imagenes/clases online.jpg"
+  },
+  {
+    "id": 4,
+    "nombre": "Taller de Ensamble",
+    "descripcion": "Tocá con otros músicos y aprendé a ensamblar temas.",
+    "descripcionLarga": "La música es un lenguaje social. En este taller aprenderás técnicas fundamentales de ensamble, cómo interactuar con otros músicos, el rol específico de tu instrumento dentro de una banda y cómo estructurar arreglos grupales para que el resultado final suene profesional y cohesionado.",
+    "precio": 15000,
+    "categoria": "ensamble",
+    "img": "/imagenes/Home.jpg"
+  }
+]

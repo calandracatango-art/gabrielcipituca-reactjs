@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "nombre": "Gabriel",
+    "rol": "Director y Guitarra Tango",
+    "img": "https://ui-avatars.com/api/?name=Gabriel&background=27ae60&color=fff&size=128"
+  },
+  {
+    "id": 2,
+    "nombre": "Julián",
+    "rol": "Productor y Guitarra Rock",
+    "img": "https://ui-avatars.com/api/?name=Julian&background=2c3e50&color=fff&size=128"
+  },
+  {
+    "id": 3,
+    "nombre": "Ana",
+    "rol": "Teoría y Armonía",
+    "img": "https://ui-avatars.com/api/?name=Ana&background=e67e22&color=fff&size=128"
+  }
+]
