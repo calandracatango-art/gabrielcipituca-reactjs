@@ -9,7 +9,9 @@ const Item = ({ prod }) => {
     addToCart(prod, 1);
     navigate("/carrito");
   };
-
+  const imageUrl = prod.img ? prod.img.replace(/^\//, "") : "";
+  console.log("Datos del producto:", prod);
+  console.log("Ruta de imagen:", prod.img); // O prod.imagen, según lo que diga el log
   return (
     <div
       style={{

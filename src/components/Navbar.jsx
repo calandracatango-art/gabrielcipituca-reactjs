@@ -41,7 +41,6 @@ const Navbar = () => {
             </Link>
           </div>
           
-          
           <button onClick={toggleMenu} className="menu-hamburger-btn" style={{ 
             background: 'none', border: 'none', color: 'white', fontSize: '2em', cursor: 'pointer', display: 'none', padding: '10px' 
           }}>
@@ -55,13 +54,14 @@ const Navbar = () => {
             <NavLink to="/categoria/online" style={activeStyle}>Clases Online</NavLink>
             <NavLink to="/categoria/ensamble" style={activeStyle}>Ensamble</NavLink>
             <NavLink to="/sobre-mi" style={activeStyle}>Sobre Mí</NavLink>
+            {/* ENLACE DE GESTIÓN */}
+            <NavLink to="/gestion" style={activeStyle}>Gestión</NavLink>
             <NavLink to="/carrito" style={activeStyle}>
               🛒 Carrito {totalItems > 0 && <span style={{ backgroundColor: '#e67e22', color: 'white', padding: '2px 8px', borderRadius: '10px', fontSize: '0.8em', marginLeft: '5px', fontWeight: 'bold' }}>{totalItems}</span>}
             </NavLink>
           </div>
         </div>
 
-        
         {isOpen && (
           <div style={{ 
             position: 'absolute', top: '100px', left: 0, width: '100%', 
@@ -75,6 +75,8 @@ const Navbar = () => {
             <NavLink to="/categoria/online" style={activeStyle} onClick={toggleMenu}>Clases Online</NavLink>
             <NavLink to="/categoria/ensamble" style={activeStyle} onClick={toggleMenu}>Ensamble</NavLink>
             <NavLink to="/sobre-mi" style={activeStyle} onClick={toggleMenu}>Sobre Mí</NavLink>
+            {/* ENLACE DE GESTIÓN MÓVIL */}
+            <NavLink to="/gestion" style={activeStyle} onClick={toggleMenu}>Gestión</NavLink>
             <NavLink to="/carrito" style={activeStyle} onClick={toggleMenu}>🛒 Carrito ({totalItems})</NavLink>
           </div>
         )}
