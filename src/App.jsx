@@ -6,6 +6,8 @@ import Carrito from "./pages/Carrito";
 import SobreMi from "./pages/SobreMi";
 import ScrollToTop from "./components/ScrollToTop"; 
 import Gestion from "./pages/Gestion";
+import Login from "./pages/Login"; // Importamos el nuevo Login
+import RutaProtegida from "./components/RutaProtegida"; // Importamos el guardia
 
 function App() {
   return (
@@ -18,10 +20,20 @@ function App() {
           <Route path="producto/:id" element={<ItemDetailContainer/>} />
           <Route path="carrito" element={<Carrito />} />
           <Route path="sobre-mi" element={<SobreMi />} />
-          <Route path="gestion" element={<Gestion />} />
+          
+          {/* Ruta de Login */}
+          <Route path="login" element={<Login />} />
+          
+          {/* Ruta Protegida: Solo visible si hay usuario logueado */}
+          <Route path="gestion" element={
+            <RutaProtegida>
+              <Gestion />
+            </RutaProtegida>
+          } />
         </Route>
       </Routes>
     </>
   );
 }
+
 export default App;
