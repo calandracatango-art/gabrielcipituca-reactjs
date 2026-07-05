@@ -6,8 +6,10 @@ import Carrito from "./pages/Carrito";
 import SobreMi from "./pages/SobreMi";
 import ScrollToTop from "./components/ScrollToTop"; 
 import Gestion from "./pages/Gestion";
-import Login from "./pages/Login"; // Importamos el nuevo Login
-import RutaProtegida from "./components/RutaProtegida"; // Importamos el guardia
+import Login from "./pages/Login"; 
+import RutaProtegida from "./components/RutaProtegida"; 
+import GestionCupones from "./pages/GestionCupones";
+import Cursos from "./pages/Cursos"; // Ya está importado
 
 function App() {
   return (
@@ -17,14 +19,19 @@ function App() {
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="categoria/:categoria" element={<Home />} />
+          <Route path="cursos" element={<Cursos />} /> {/* AQUI ESTABA EL ERROR: Faltaba esta línea */}
           <Route path="producto/:id" element={<ItemDetailContainer/>} />
           <Route path="carrito" element={<Carrito />} />
           <Route path="sobre-mi" element={<SobreMi />} />
-          
-          {/* Ruta de Login */}
           <Route path="login" element={<Login />} />
           
-          {/* Ruta Protegida: Solo visible si hay usuario logueado */}
+          {/* Rutas protegidas de administración */}
+          <Route path="/admin/cupones" element={
+            <RutaProtegida>
+              <GestionCupones />
+            </RutaProtegida>
+          } />
+          
           <Route path="gestion" element={
             <RutaProtegida>
               <Gestion />

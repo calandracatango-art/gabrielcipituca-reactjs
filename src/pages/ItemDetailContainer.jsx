@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
+import { collection, query, where, getDocs } from "firebase/firestore";
+import { db } from "../firebase/firebaseConfig";
 
 const ItemDetailContainer = () => {
   const { id } = useParams();
@@ -10,9 +12,21 @@ const ItemDetailContainer = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    fetch("/data/productos.json")
-      .then((res) => res.json())
-      .then((data) => setProducto(data.find((p) => p.id === parseInt(id))));
+    const getProducto = async () => {
+      // Buscamos el documento donde el campo 'id' coincida con el id de la URL
+      const q = query(collection(db, "servicios"), where("id", "==", parseInt(id)));
+      const querySnapshot = await getDocs(q);
+
+      if (!querySnapshot.empty) {
+        // Tomamos el primer resultado encontrado
+        const docSnap = querySnapshot.docs[0];
+        setProducto({ firebaseId: docSnap.id, ...docSnap.data() });
+      } else {
+        console.log("No existe el producto con ese ID");
+      }
+    };
+    
+    getProducto();
   }, [id]);
 
   if (!producto) return <h2 style={{ color: 'white', textAlign: 'center', padding: '150px' }}>Cargando...</h2>;
@@ -39,7 +53,6 @@ const ItemDetailContainer = () => {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
           <Link to="/" style={{ color: "#e67e22", textDecoration: "none" }}>← Volver al catálogo</Link>
           <h2 style={{ fontSize: '2em', margin: 0 }}>{producto.nombre}</h2>
-          
           
           <p style={{ color: '#ccc', fontSize: '1.1em', lineHeight: '1.6' }}>
             {producto.descripcionLarga}
