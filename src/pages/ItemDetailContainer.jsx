@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
-import { collection, query, where, getDocs } from "firebase/firestore";
+import { doc, getDoc, collection, query, where, getDocs } from "firebase/firestore"; // Importamos todo lo necesario
 import { db } from "../firebase/firebaseConfig";
 
 const ItemDetailContainer = () => {
@@ -13,20 +13,31 @@ const ItemDetailContainer = () => {
 
   useEffect(() => {
     const getProducto = async () => {
-      // Buscamos el documento donde el campo 'id' coincida con el id de la URL
-      const q = query(collection(db, "servicios"), where("id", "==", parseInt(id)));
-      const querySnapshot = await getDocs(q);
+      // 1. Intentamos buscar por ID de documento (ID alfanumérico)
+      let docRef = doc(db, "servicios", id);
+      let docSnap = await getDoc(docRef);
 
-      if (!querySnapshot.empty) {
-        // Tomamos el primer resultado encontrado
-        const docSnap = querySnapshot.docs[0];
-        setProducto({ firebaseId: docSnap.id, ...docSnap.data() });
+      // 2. Si no existe, buscamos por el campo numérico 'id' (para documentos viejos)
+      if (!docSnap.exists()) {
+        const q = query(collection(db, "servicios"), where("id", "==", parseInt(id)));
+        const querySnapshot = await getDocs(q);
+        if (!querySnapshot.empty) {
+          docSnap = querySnapshot.docs[0];
+        }
+      }
+
+      // 3. Si encontramos el producto, seteamos el estado
+      if (docSnap && docSnap.exists()) {
+        setProducto({ id: docSnap.id, ...docSnap.data() });
       } else {
         console.log("No existe el producto con ese ID");
+        setProducto(null);
       }
     };
     
-    getProducto();
+    if (id) {
+      getProducto();
+    }
   }, [id]);
 
   if (!producto) return <h2 style={{ color: 'white', textAlign: 'center', padding: '150px' }}>Cargando...</h2>;

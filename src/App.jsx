@@ -7,9 +7,10 @@ import SobreMi from "./pages/SobreMi";
 import ScrollToTop from "./components/ScrollToTop"; 
 import Gestion from "./pages/Gestion";
 import Login from "./pages/Login"; 
+import Registro from "./pages/Registro"; 
 import RutaProtegida from "./components/RutaProtegida"; 
 import GestionCupones from "./pages/GestionCupones";
-import Cursos from "./pages/Cursos"; // Ya está importado
+import Cursos from "./pages/Cursos";
 
 function App() {
   return (
@@ -19,21 +20,22 @@ function App() {
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="categoria/:categoria" element={<Home />} />
-          <Route path="cursos" element={<Cursos />} /> {/* AQUI ESTABA EL ERROR: Faltaba esta línea */}
+          <Route path="cursos" element={<Cursos />} />
           <Route path="producto/:id" element={<ItemDetailContainer/>} />
           <Route path="carrito" element={<Carrito />} />
           <Route path="sobre-mi" element={<SobreMi />} />
           <Route path="login" element={<Login />} />
+          <Route path="registro" element={<Registro />} /> {/* Sintaxis corregida */}
           
-          {/* Rutas protegidas de administración */}
+          {/* Rutas protegidas - AÑADIMOS requiereAdmin={true} para blindarlas */}
           <Route path="/admin/cupones" element={
-            <RutaProtegida>
+            <RutaProtegida requiereAdmin={true}>
               <GestionCupones />
             </RutaProtegida>
           } />
           
           <Route path="gestion" element={
-            <RutaProtegida>
+            <RutaProtegida requiereAdmin={true}>
               <Gestion />
             </RutaProtegida>
           } />
