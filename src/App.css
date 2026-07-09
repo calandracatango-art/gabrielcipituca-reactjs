@@ -45,3 +45,34 @@ html, body, #root {
   text-transform: uppercase;
   overflow: hidden;
 }
+/* Contenedor principal del Panel de Gestión */
+.main-dashboard {
+  display: flex;
+  flex-direction: row; /* Lado a lado en PC */
+  gap: 30px;
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  color: white;
+}
+
+/* Responsividad: Se apilan en pantallas pequeñas */
+@media (max-width: 768px) {
+  .main-dashboard {
+    flex-direction: column;
+  }
+}
+
+.panel-form { flex: 1; }
+.panel-list { flex: 1.5; }
+
+/* Estilos de las tarjetas de curso en la lista */
+.servicio-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background-color: #1e1e1e;
+  padding: 15px;
+  border-radius: 8px;
+  border-left: 4px solid #e67e22; /* El color de tu marca */
+}

@@ -25,10 +25,9 @@ function App() {
           <Route path="carrito" element={<Carrito />} />
           <Route path="sobre-mi" element={<SobreMi />} />
           <Route path="login" element={<Login />} />
-          <Route path="registro" element={<Registro />} /> {/* Sintaxis corregida */}
+          <Route path="registro" element={<Registro />} />
           
-          {/* Rutas protegidas - AÑADIMOS requiereAdmin={true} para blindarlas */}
-          <Route path="/admin/cupones" element={
+          <Route path="admin/cupones" element={
             <RutaProtegida requiereAdmin={true}>
               <GestionCupones />
             </RutaProtegida>
