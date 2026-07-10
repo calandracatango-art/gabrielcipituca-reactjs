@@ -4,7 +4,7 @@ import Home from "./pages/Home";
 import ItemDetailContainer from "./pages/ItemDetailContainer";
 import Carrito from "./pages/Carrito";
 import SobreMi from "./pages/SobreMi";
-import ScrollToTop from "./components/ScrollToTop"; 
+import ScrollToTop from "./components/ScrollToTop"; // Importamos el componente
 import Gestion from "./pages/Gestion";
 import Login from "./pages/Login"; 
 import Registro from "./pages/Registro"; 
@@ -15,7 +15,7 @@ import Cursos from "./pages/Cursos";
 function App() {
   return (
     <>
-      <ScrollToTop />
+      <ScrollToTop /> {/* Esto escucha el cambio de ruta y hace scroll */}
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />

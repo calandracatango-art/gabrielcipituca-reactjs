@@ -5,14 +5,8 @@ export default function ScrollToTop() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    
-    setTimeout(() => {
-      window.scrollTo({
-        top: 0,
-        left: 0,
-        behavior: 'instant' 
-      });
-    }, 50); 
+    // Esto fuerza a que, al cambiar de ruta, el scroll sea al inicio (0, 0)
+    window.scrollTo(0, 0);
   }, [pathname]);
 
   return null;
