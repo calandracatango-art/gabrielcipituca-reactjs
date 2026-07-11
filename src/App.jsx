@@ -11,6 +11,7 @@ import Registro from "./pages/Registro";
 import RutaProtegida from "./components/RutaProtegida"; 
 import GestionCupones from "./pages/GestionCupones";
 import Cursos from "./pages/Cursos";
+import FinalizarCompra from "./components/FinalizarCompra";
 
 function App() {
   return (
@@ -26,7 +27,7 @@ function App() {
           <Route path="sobre-mi" element={<SobreMi />} />
           <Route path="login" element={<Login />} />
           <Route path="registro" element={<Registro />} />
-          
+          <Route path="/finalizar-compra" element={<FinalizarCompra />} />
           <Route path="admin/cupones" element={
             <RutaProtegida requiereAdmin={true}>
               <GestionCupones />

@@ -171,3 +171,40 @@ body { background-color: #121212; color: white; font-family: sans-serif; }
     margin: 0 auto; /* Esto centra el grid completo en la pantalla */
     justify-items: center; /* ESTO ES LA CLAVE: centra las tarjetas dentro de sus columnas */
 }
+/* Ocultamos el botón en PC */
+.menu-toggle { display: none; background: none; border: none; color: white; font-size: 24px; cursor: pointer; }
+
+@media (max-width: 768px) {
+  /* Mostramos el botón en móvil */
+  .menu-toggle { display: block; }
+
+  /* Escondemos los links por defecto en móvil */
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    background: #121212;
+    padding: 20px;
+  }
+
+  /* Cuando el estado es 'activo', mostramos el menú */
+  .nav-links.activo {
+    display: flex;
+  }
+}
+/* Corrección para que el Panel de Gestión no se rompa en móvil */
+@media (max-width: 768px) {
+  .gestion-container {
+    padding: 20px 10px !important; /* Menos padding en los costados */
+  }
+
+  /* Aseguramos que el formulario ocupe el ancho disponible */
+  .gestion-container form, 
+  .gestion-container .form-control {
+    width: 100% !important;
+    box-sizing: border-box;
+  }
+}
