@@ -83,17 +83,24 @@ const ItemDetailContainer = () => {
           flexWrap: "wrap",
         }}
       >
+        
         <img
           src={producto.img}
           alt={producto.nombre}
-          style={{ 
-            width: "100%", 
-            maxWidth: "350px", 
-            height: "300px", 
-            objectFit: "cover", 
-            borderRadius: "10px" 
+          style={{
+            width: "100%",
+            maxWidth: "350px",
+            height: "300px",
+            objectFit:
+              producto.nombre === "Armonía para Todos" ? "contain" : "cover",
+            backgroundColor:
+              producto.nombre === "Armonía para Todos"
+                ? "#161616"
+                : "transparent",
+            borderRadius: "10px",
           }}
         />
+
         <div style={{ flex: "1", minWidth: "300px" }}>
           <Link to="/cursos" style={{ color: "#27ae60" }}>
             ← Volver
@@ -113,7 +120,7 @@ const ItemDetailContainer = () => {
               border: "none",
               borderRadius: "5px",
               cursor: "pointer",
-              marginTop: "20px"
+              marginTop: "20px",
             }}
           >
             Agregar al carrito
