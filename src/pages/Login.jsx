@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { signInWithEmailAndPassword } from "firebase/auth";
-import { useNavigate, Link } from "react-router-dom"; // IMPORTANTE: Agregamos Link aquí
+import { useNavigate, Link } from "react-router-dom";
 import { getAuth } from "firebase/auth";
 import { getFirestore, doc, getDoc } from "firebase/firestore";
 
@@ -14,7 +14,11 @@ const Login = () => {
   const handleLogin = async (e) => {
     e.preventDefault();
     try {
-      const userCredential = await signInWithEmailAndPassword(auth, email, password);
+      const userCredential = await signInWithEmailAndPassword(
+        auth,
+        email,
+        password,
+      );
       const user = userCredential.user;
 
       const userDoc = await getDoc(doc(db, "usuarios", user.uid));
@@ -59,26 +63,47 @@ const Login = () => {
           type="email"
           placeholder="Email"
           onChange={(e) => setEmail(e.target.value)}
-          style={{ padding: "12px", borderRadius: "5px", border: "1px solid #444", backgroundColor: "#222", color: "white" }}
+          style={{
+            padding: "12px",
+            borderRadius: "5px",
+            border: "1px solid #444",
+            backgroundColor: "#222",
+            color: "white",
+          }}
         />
         <input
           type="password"
           placeholder="Contraseña"
           onChange={(e) => setPassword(e.target.value)}
-          style={{ padding: "12px", borderRadius: "5px", border: "1px solid #444", backgroundColor: "#222", color: "white" }}
+          style={{
+            padding: "12px",
+            borderRadius: "5px",
+            border: "1px solid #444",
+            backgroundColor: "#222",
+            color: "white",
+          }}
         />
         <button
           type="submit"
-          style={{ backgroundColor: "#e67e22", color: "white", padding: "12px", border: "none", borderRadius: "5px", fontWeight: "bold", cursor: "pointer" }}
+          style={{
+            backgroundColor: "#e67e22",
+            color: "white",
+            padding: "12px",
+            border: "none",
+            borderRadius: "5px",
+            fontWeight: "bold",
+            cursor: "pointer",
+          }}
         >
           Ingresar
         </button>
 
-        {/* AQUÍ ESTÁ EL ENLACE QUE FALTABA Y QUE CAUSABA EL ERROR */}
         <p style={{ textAlign: "center", marginTop: "15px", color: "white" }}>
-          ¿No tenés cuenta? <Link to="/registro" style={{ color: "#e67e22" }}>Registrate aquí</Link>
+          ¿No tenés cuenta?{" "}
+          <Link to="/registro" style={{ color: "#e67e22" }}>
+            Registrate aquí
+          </Link>
         </p>
-
       </form>
     </div>
   );

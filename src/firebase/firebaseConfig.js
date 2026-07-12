@@ -1,16 +1,16 @@
 import { initializeApp } from "firebase/app";
 import { getFirestore } from "firebase/firestore";
 
-// Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyBesBhoEgNm32Z3WlBm3nbB85OBu15awyU",
-  authDomain: "mi-ecommerce-react001.firebaseapp.com",
-  projectId: "mi-ecommerce-react001",
-  storageBucket: "mi-ecommerce-react001.firebasestorage.app",
-  messagingSenderId: "728039752835",
-  appId: "1:728039752835:web:e28048833e100cec0847b6"
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID
 };
 
 const app = initializeApp(firebaseConfig);
+
 export const db = getFirestore(app);
 export { app };

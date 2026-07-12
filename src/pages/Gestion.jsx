@@ -29,19 +29,17 @@ const Gestion = () => {
 
   return (
     <div className="gestion-container">
-      {/* Columna Izquierda: Formulario */}
       <div className="panel-form">
         <h2>Panel de Gestión</h2>
         <div id="formulario-admin-container">
-          <FormularioAdmin 
-            productoAEditar={productoAEditar} 
-            recargarLista={fetchServicios} 
-            cancelarEdicion={() => setProductoAEditar(null)} 
+          <FormularioAdmin
+            productoAEditar={productoAEditar}
+            recargarLista={fetchServicios}
+            cancelarEdicion={() => setProductoAEditar(null)}
           />
         </div>
       </div>
 
-      {/* Columna Derecha: Lista de Cursos */}
       <div className="panel-list">
         <h3>Lista de Cursos</h3>
         <div className="lista-items">
@@ -50,19 +48,23 @@ const Gestion = () => {
               <img src={s.img} alt={s.nombre} className="servicio-img" />
               <div className="servicio-info">
                 <p className="servicio-nombre">{s.nombre}</p>
-                <p className="servicio-detalle">${s.precio} - {s.categoria}</p>
+                <p className="servicio-detalle">
+                  ${s.precio} - {s.categoria}
+                </p>
               </div>
-              <button 
+              <button
                 onClick={() => {
                   setProductoAEditar(s);
-                  document.getElementById("formulario-admin-container")?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  document
+                    .getElementById("formulario-admin-container")
+                    ?.scrollIntoView({ behavior: "smooth", block: "start" });
                 }}
                 className="btn-editar"
               >
                 Editar
               </button>
-              <button 
-                onClick={() => eliminarServicio(s.firebaseId)} 
+              <button
+                onClick={() => eliminarServicio(s.firebaseId)}
                 className="btn-eliminar"
               >
                 Eliminar

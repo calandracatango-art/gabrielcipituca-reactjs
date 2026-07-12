@@ -1,7 +1,14 @@
 import { useState, useEffect } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
-import { doc, getDoc, collection, query, where, getDocs } from "firebase/firestore";
+import {
+  doc,
+  getDoc,
+  collection,
+  query,
+  where,
+  getDocs,
+} from "firebase/firestore";
 import { db } from "../firebase/firebaseConfig";
 
 const ItemDetailContainer = () => {
@@ -15,13 +22,14 @@ const ItemDetailContainer = () => {
     const fetchProducto = async () => {
       setLoading(true);
       try {
-        // 1. Intentar buscar por el ID del documento de Firebase
         let docRef = doc(db, "servicios", id);
         let docSnap = await getDoc(docRef);
 
-        // 2. Si no existe, intentar buscar por un campo 'id' dentro del documento
         if (!docSnap.exists()) {
-          const q = query(collection(db, "servicios"), where("id", "==", parseInt(id)));
+          const q = query(
+            collection(db, "servicios"),
+            where("id", "==", parseInt(id)),
+          );
           const querySnapshot = await getDocs(q);
           if (!querySnapshot.empty) {
             docSnap = querySnapshot.docs[0];
@@ -42,21 +50,64 @@ const ItemDetailContainer = () => {
     fetchProducto();
   }, [id]);
 
-  if (loading) return <h2 style={{ color: 'white', textAlign: 'center', marginTop: '100px' }}>Cargando...</h2>;
-  if (!producto) return <h2 style={{ color: 'white', textAlign: 'center', marginTop: '100px' }}>Producto no encontrado.</h2>;
+  if (loading)
+    return (
+      <h2 style={{ color: "white", textAlign: "center", marginTop: "100px" }}>
+        Cargando...
+      </h2>
+    );
+  if (!producto)
+    return (
+      <h2 style={{ color: "white", textAlign: "center", marginTop: "100px" }}>
+        Producto no encontrado.
+      </h2>
+    );
 
   return (
-    // ... tu código de renderizado (asegúrate de que sea el que ya tenías funcionando)
-    <div style={{ padding: '60px 20px', display: 'flex', justifyContent: 'center', color: 'white' }}>
-      <div style={{ maxWidth: "900px", background: "#161616", padding: "40px", borderRadius: "15px", display: "flex", gap: "30px" }}>
-        <img src={producto.img} alt={producto.nombre} style={{ width: "40%", borderRadius: "10px" }} />
+    <div
+      style={{
+        padding: "60px 20px",
+        display: "flex",
+        justifyContent: "center",
+        color: "white",
+      }}
+    >
+      <div
+        style={{
+          maxWidth: "900px",
+          background: "#161616",
+          padding: "40px",
+          borderRadius: "15px",
+          display: "flex",
+          gap: "30px",
+        }}
+      >
+        <img
+          src={producto.img}
+          alt={producto.nombre}
+          style={{ width: "40%", borderRadius: "10px" }}
+        />
         <div style={{ width: "60%" }}>
-          <Link to="/cursos" style={{ color: "#27ae60" }}>← Volver</Link>
+          <Link to="/cursos" style={{ color: "#27ae60" }}>
+            ← Volver
+          </Link>
           <h1>{producto.nombre}</h1>
           <p>{producto.descripcionLarga}</p>
           <h2>${producto.precio}</h2>
-          <button onClick={() => { addToCart(producto, 1); navigate("/carrito"); }} 
-                  style={{ padding: "12px 25px", background: "#27ae60", color: "white", border: "none", borderRadius: "5px", cursor: "pointer" }}>
+          <button
+            onClick={() => {
+              addToCart(producto, 1);
+              navigate("/carrito");
+            }}
+            style={{
+              padding: "12px 25px",
+              background: "#27ae60",
+              color: "white",
+              border: "none",
+              borderRadius: "5px",
+              cursor: "pointer",
+            }}
+          >
             Agregar al carrito
           </button>
         </div>

@@ -1,5 +1,11 @@
-import { createContext, useState, useEffect, useContext } from "react"; // IMPORTANTE: Agregado useContext
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, createUserWithEmailAndPassword } from "firebase/auth";
+import { createContext, useState, useEffect, useContext } from "react";
+import {
+  getAuth,
+  onAuthStateChanged,
+  signInWithEmailAndPassword,
+  signOut,
+  createUserWithEmailAndPassword,
+} from "firebase/auth";
 import { doc, getDoc, getFirestore } from "firebase/firestore";
 import { app } from "../firebase/firebaseConfig";
 
@@ -15,7 +21,9 @@ export const AuthProvider = ({ children }) => {
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       if (user) {
         const userDoc = await getDoc(doc(db, "usuarios", user.uid));
-        const userData = userDoc.exists() ? userDoc.data() : { rol: "user", nombre: "Usuario" };
+        const userData = userDoc.exists()
+          ? userDoc.data()
+          : { rol: "user", nombre: "Usuario" };
         setUsuario({ ...user, ...userData });
       } else {
         setUsuario(null);
@@ -25,12 +33,16 @@ export const AuthProvider = ({ children }) => {
     return unsubscribe;
   }, [auth, db]);
 
-  const login = (email, password) => signInWithEmailAndPassword(auth, email, password);
+  const login = (email, password) =>
+    signInWithEmailAndPassword(auth, email, password);
   const logout = () => signOut(auth);
-  const registro = (email, password) => createUserWithEmailAndPassword(auth, email, password);
+  const registro = (email, password) =>
+    createUserWithEmailAndPassword(auth, email, password);
 
   return (
-    <AuthContext.Provider value={{ usuario, cargando, login, logout, registro }}>
+    <AuthContext.Provider
+      value={{ usuario, cargando, login, logout, registro }}
+    >
       {!cargando && children}
     </AuthContext.Provider>
   );

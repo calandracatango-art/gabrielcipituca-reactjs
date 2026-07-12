@@ -7,10 +7,8 @@ const SobreMi = () => {
   const urlWhatsApp = `https://wa.me/${tuNumero}?text=${encodeURIComponent(mensajePredeterminado)}`;
 
   return (
-    
     <div
       style={{
-        
         backgroundImage:
           'radial-gradient(circle at center, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.7) 100%), url("/imagenes/estudio.jpg")',
         backgroundSize: "cover",
@@ -20,7 +18,6 @@ const SobreMi = () => {
         minHeight: "100vh",
       }}
     >
-      
       <div
         style={{
           maxWidth: "900px",
@@ -73,7 +70,6 @@ const SobreMi = () => {
             alignItems: "start",
           }}
         >
-          
           <div
             style={{
               flex: "1.3",
@@ -149,7 +145,6 @@ const SobreMi = () => {
             </div>
           </div>
 
-          
           <div
             style={{
               flex: "1",

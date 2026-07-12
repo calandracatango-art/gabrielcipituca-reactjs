@@ -19,16 +19,26 @@ const Cursos = () => {
   }, []);
 
   return (
-    <div style={{ paddingTop: "40px", maxWidth: "1200px", margin: "0 auto", color: "white" }}>
-      <h1 style={{ textAlign: "center", marginBottom: "40px" }}>Nuestros Cursos</h1>
-      
-      {/* CORRECCIÓN: Grid más estricto para que no se rompa la estética */}
-      <div style={{ 
-        display: 'grid', 
-        gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', // Ajuste a 300px min
-        gap: '20px', 
-        padding: '0 20px 50px 20px' 
-      }}>
+    <div
+      style={{
+        paddingTop: "40px",
+        maxWidth: "1200px",
+        margin: "0 auto",
+        color: "white",
+      }}
+    >
+      <h1 style={{ textAlign: "center", marginBottom: "40px" }}>
+        Nuestros Cursos
+      </h1>
+
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+          gap: "20px",
+          padding: "0 20px 50px 20px",
+        }}
+      >
         {productos.length > 0 ? (
           productos.map((prod) => (
             <CardProducto key={prod.firebaseId} producto={prod} />

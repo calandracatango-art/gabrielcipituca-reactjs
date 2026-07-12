@@ -1,8 +1,8 @@
-/* --- RESET BÁSICO --- */
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { background-color: #121212; color: white; font-family: sans-serif; }
 
-/* --- GESTION: ESTRUCTURA SEGURA --- */
+
 .gestion-container {
   display: flex;
   flex-direction: row;
@@ -11,7 +11,7 @@ body { background-color: #121212; color: white; font-family: sans-serif; }
   max-width: 1200px;
   margin: 0 auto;
   align-items: flex-start;
-  flex-wrap: wrap; /* Si la pantalla es pequeña, la lista baja abajo */
+  flex-wrap: wrap; 
 }
 
 .panel-form { flex: 1; min-width: 350px; }
@@ -19,7 +19,7 @@ body { background-color: #121212; color: white; font-family: sans-serif; }
 
 #formulario-admin-container { padding-bottom: 40px; }
 
-/* --- COMPONENTES DE LISTA --- */
+
 .lista-items { display: flex; flex-direction: column; gap: 15px; }
 
 .servicio-card {
@@ -37,17 +37,17 @@ body { background-color: #121212; color: white; font-family: sans-serif; }
 .servicio-nombre { font-weight: bold; }
 .servicio-detalle { font-size: 0.9em; color: #aaa; }
 
-/* --- BOTONES --- */
+
 .btn-editar { padding: 8px 12px; cursor: pointer; margin-right: 5px; }
 .btn-eliminar { background-color: #c0392b; color: white; border: none; padding: 8px 12px; cursor: pointer; }
 
-/* --- RESPONSIVIDAD --- */
+
 @media (max-width: 900px) {
   .gestion-container { flex-direction: column; }
 }
-/* --- PAGINA CURSOS: DISEÑO PROFESIONAL --- */
+
 .cursos-page-container {
-  padding-top: 80px; /* Sube el contenido respecto al navbar */
+  padding-top: 80px; 
   max-width: 1200px;
   margin: 0 auto;
   padding-bottom: 50px;
@@ -61,32 +61,31 @@ body { background-color: #121212; color: white; font-family: sans-serif; }
 
 .cursos-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr); /* 2 columnas en PC */
+  grid-template-columns: repeat(2, 1fr); 
   gap: 30px;
   padding: 0 20px;
 }
 
-/* Responsividad: En pantallas chicas, vuelve a 1 columna */
+
 @media (max-width: 768px) {
   .cursos-grid { grid-template-columns: 1fr; }
 }
 
 .loading-text { text-align: center; color: #aaa; width: 100%; }
 
-/* --- AJUSTE DE IMAGENES EN COMPONENTE ITEM --- */
-/* Asegúrate de que el componente Item respete estas medidas */
+
 .servicio-card img {
   width: 100%;
   height: 250px; 
   object-fit: cover;
   border-radius: 8px;
 }
-/* --- CSS DEFINITIVO Y SIN CONFLICTOS --- */
 
-/* 1. Gestión: Lista más compacta y controlada */
+
+
 .servicio-card {
-  display: flex !important; /* Forzamos flex */
-  flex-direction: row !important; /* Fila */
+  display: flex !important; 
+  flex-direction: row !important; 
   align-items: center !important;
   gap: 15px !important;
   background-color: #1e1e1e !important;
@@ -95,52 +94,51 @@ body { background-color: #121212; color: white; font-family: sans-serif; }
   border-left: 4px solid #e67e22 !important;
 }
 
-/* LA IMAGEN MINIATURA (El punto clave que pediste) */
+
 .servicio-img {
-  width: 60px !important;   /* Tamaño fijo pequeño */
-  height: 60px !important;  /* Tamaño fijo pequeño */
+  width: 60px !important;   
+  height: 60px !important;  
   object-fit: cover !important;
   border-radius: 4px !important;
-  flex-shrink: 0 !important; /* Evita que se encoja */
+  flex-shrink: 0 !important; 
 }
 
-/* 2. Cursos Grid: Estructura corregida */
+
 .cursos-grid {
   display: grid !important;
   grid-template-columns: repeat(2, 1fr) !important;
   gap: 20px !important;
 }
 
-/* Imágenes en la página de Cursos (Cards más pequeñas) */
+
 .cursos-grid .servicio-card {
-  flex-direction: column !important; /* En cursos va vertical */
+  flex-direction: column !important; 
   padding: 15px !important;
 }
 
 .cursos-grid .servicio-img {
   width: 100% !important;
-  height: 180px !important; /* Altura controlada */
+  height: 180px !important; 
 }
-/* 2. Para las tarjetas de cursos (Página de catálogo) */
+
 .cursos-grid .servicio-card img,
 .item-detail-image {
     width: 100% !important;
-    height: 250px !important; /* Altura controlada para que la tarjeta sea visible */
-    object-fit: cover !important; /* Recorta la imagen para que llene el espacio sin deformarse */
+    height: 250px !important; 
+    object-fit: cover !important; 
     border-radius: 8px !important;
     display: block !important;
 }
 
-/* 3. Contenedor de la página de detalle para evitar que se desborde */
+
 .item-detail-container {
     max-width: 800px;
     margin: 0 auto;
-    padding: 100px 20px; /* Espacio para que no se pegue al navbar */
+    padding: 100px 20px; 
 }
-/* Contenedor padre de la lista de cursos */
+
 .grid-custom {
     display: grid;
-    /* Esto crea 2 columnas iguales. Puedes cambiar 2 por 3 si quisieras más */
     grid-template-columns: repeat(2, 1fr); 
     gap: 20px;
     padding: 20px;
@@ -148,37 +146,37 @@ body { background-color: #121212; color: white; font-family: sans-serif; }
     margin: 0 auto;
 }
 
-/* RESPONSIVIDAD: Para pantallas pequeñas (celulares) */
+
 @media (max-width: 768px) {
     .grid-custom {
-        grid-template-columns: 1fr; /* Una sola columna */
+        grid-template-columns: 1fr; 
     }
 }
 
-/* Opcional: Para asegurar que las imágenes no se desborden de la card */
+
 .servicio-card img {
     width: 100%;
-    height: 200px; /* Altura fija para que todas las cards midan igual */
-    object-fit: cover; /* Esto evita que la imagen se deforme */
+    height: 200px; 
+    object-fit: cover; 
     border-radius: 8px;
 }
 .grid-custom {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 30px; /* Aumentamos un poquito el espacio entre tarjetas */
+    gap: 30px; 
     padding: 20px;
-    max-width: 1000px; /* Acotamos el ancho para que no se separen demasiado */
-    margin: 0 auto; /* Esto centra el grid completo en la pantalla */
-    justify-items: center; /* ESTO ES LA CLAVE: centra las tarjetas dentro de sus columnas */
+    max-width: 1000px; 
+    margin: 0 auto; 
+    justify-items: center; 
 }
-/* Ocultamos el botón en PC */
+
 .menu-toggle { display: none; background: none; border: none; color: white; font-size: 24px; cursor: pointer; }
 
 @media (max-width: 768px) {
-  /* Mostramos el botón en móvil */
+  
   .menu-toggle { display: block; }
 
-  /* Escondemos los links por defecto en móvil */
+  
   .nav-links {
     display: none;
     flex-direction: column;
@@ -190,18 +188,18 @@ body { background-color: #121212; color: white; font-family: sans-serif; }
     padding: 20px;
   }
 
-  /* Cuando el estado es 'activo', mostramos el menú */
+  
   .nav-links.activo {
     display: flex;
   }
 }
-/* Corrección para que el Panel de Gestión no se rompa en móvil */
+
 @media (max-width: 768px) {
   .gestion-container {
-    padding: 20px 10px !important; /* Menos padding en los costados */
+    padding: 20px 10px !important; 
   }
 
-  /* Aseguramos que el formulario ocupe el ancho disponible */
+  
   .gestion-container form, 
   .gestion-container .form-control {
     width: 100% !important;
