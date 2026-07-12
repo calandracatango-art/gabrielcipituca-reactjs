@@ -80,14 +80,21 @@ const ItemDetailContainer = () => {
           borderRadius: "15px",
           display: "flex",
           gap: "30px",
+          flexWrap: "wrap",
         }}
       >
         <img
           src={producto.img}
           alt={producto.nombre}
-          style={{ width: "40%", borderRadius: "10px" }}
+          style={{ 
+            width: "100%", 
+            maxWidth: "350px", 
+            height: "300px", 
+            objectFit: "cover", 
+            borderRadius: "10px" 
+          }}
         />
-        <div style={{ width: "60%" }}>
+        <div style={{ flex: "1", minWidth: "300px" }}>
           <Link to="/cursos" style={{ color: "#27ae60" }}>
             ← Volver
           </Link>
@@ -106,6 +113,7 @@ const ItemDetailContainer = () => {
               border: "none",
               borderRadius: "5px",
               cursor: "pointer",
+              marginTop: "20px"
             }}
           >
             Agregar al carrito
