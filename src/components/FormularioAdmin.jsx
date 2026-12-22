@@ -1,6 +1,8 @@
+
 import { useState, useEffect } from "react";
-import { collection, addDoc, updateDoc, doc } from "firebase/firestore";
-import { db } from "../firebase/firebaseConfig";
+import { useAuth } from "../context/AuthContext";
+
+const API_URL = "http://localhost:3000/api/services";
 
 const FormularioAdmin = ({
   productoAEditar,
@@ -12,7 +14,10 @@ const FormularioAdmin = ({
   const [categoria, setCategoria] = useState("");
   const [descripcionLarga, setDescripcionLarga] = useState("");
   const [img, setImg] = useState("");
-  const [tipoImg, setTipoImg] = useState("url");
+  const [guardando, setGuardando] = useState(false);
+  const [notificacion, setNotificacion] = useState(null);
+
+  const { obtenerToken } = useAuth();
 
   useEffect(() => {
     if (productoAEditar) {
@@ -22,17 +27,30 @@ const FormularioAdmin = ({
       setDescripcionLarga(productoAEditar.descripcionLarga || "");
       setImg(productoAEditar.img || "");
     } else {
-      setNombre("");
-      setPrecio("");
-      setCategoria("");
-      setDescripcionLarga("");
-      setImg("");
+      limpiarFormulario();
     }
   }, [productoAEditar]);
 
+  const limpiarFormulario = () => {
+    setNombre("");
+    setPrecio("");
+    setCategoria("");
+    setDescripcionLarga("");
+    setImg("");
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (guardando) return;
+
+    setNotificacion(null);
+
     try {
+      setGuardando(true);
+
+      const token = await obtenerToken();
+
       const data = {
         nombre,
         precio: Number(precio),
@@ -41,17 +59,57 @@ const FormularioAdmin = ({
         img,
       };
 
-      if (productoAEditar && productoAEditar.firebaseId) {
-        await updateDoc(doc(db, "servicios", productoAEditar.firebaseId), data);
-        alert("¡Curso actualizado!");
-      } else {
-        await addDoc(collection(db, "servicios"), data);
-        alert("¡Curso cargado!");
+      const estaEditando =
+        productoAEditar && productoAEditar.firebaseId;
+
+      const url = estaEditando
+        ? `${API_URL}/${productoAEditar.firebaseId}`
+        : API_URL;
+
+      const response = await fetch(url, {
+        method: estaEditando ? "PUT" : "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(data),
+      });
+
+      const resultado = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          resultado.error ||
+          resultado.message ||
+          "No se pudo guardar el servicio"
+        );
       }
-      recargarLista();
+
+      limpiarFormulario();
       cancelarEdicion();
+
+      setNotificacion({
+        tipo: "exito",
+        mensaje: estaEditando
+          ? "Curso actualizado correctamente."
+          : "Curso cargado correctamente.",
+      });
+
+      await recargarLista();
+
     } catch (error) {
-      alert("Error: " + error.message);
+      console.error("Error al guardar servicio:", error);
+
+      setNotificacion({
+        tipo: "error",
+        mensaje: error.message.replace(
+          "VALIDATION_ERROR: ",
+          ""
+        ),
+      });
+
+    } finally {
+      setGuardando(false);
     }
   };
 
@@ -72,6 +130,26 @@ const FormularioAdmin = ({
         {productoAEditar ? "Editar Curso" : "Nuevo Curso"}
       </h3>
 
+      {notificacion && (
+        <div
+          role={notificacion.tipo === "error" ? "alert" : "status"}
+          style={{
+            padding: "12px",
+            borderRadius: "6px",
+            backgroundColor:
+              notificacion.tipo === "exito" ? "#173d2b" : "#482323",
+            border:
+              notificacion.tipo === "exito"
+                ? "1px solid #27ae60"
+                : "1px solid #e74c3c",
+            color: "white",
+            fontSize: "14px",
+          }}
+        >
+          {notificacion.mensaje}
+        </div>
+      )}
+
       <input
         type="text"
         placeholder="Nombre"
@@ -80,14 +158,17 @@ const FormularioAdmin = ({
         required
         style={{ padding: "8px" }}
       />
+
       <input
         type="number"
         placeholder="Precio"
         value={precio}
         onChange={(e) => setPrecio(e.target.value)}
         required
+        min="0"
         style={{ padding: "8px" }}
       />
+
       <input
         type="text"
         placeholder="Categoría"
@@ -102,67 +183,66 @@ const FormularioAdmin = ({
         value={descripcionLarga}
         onChange={(e) => setDescripcionLarga(e.target.value)}
         required
-        style={{ padding: "8px", minHeight: "80px", resize: "vertical" }}
+        style={{
+          padding: "8px",
+          minHeight: "80px",
+          resize: "vertical",
+        }}
       />
 
-      <div style={{ display: "flex", gap: "10px" }}>
-        <button
-          type="button"
-          onClick={() => setTipoImg("url")}
-          style={{ flex: 1, padding: "5px" }}
-        >
-          URL
-        </button>
-        <button
-          type="button"
-          onClick={() => setTipoImg("archivo")}
-          style={{ flex: 1, padding: "5px" }}
-        >
-          Archivo
-        </button>
-      </div>
+      <label style={{ color: "white" }}>
+        Ruta o URL de la imagen
+      </label>
 
-      {tipoImg === "url" ? (
-        <input
-          type="text"
-          placeholder="URL Imagen"
-          value={img}
-          onChange={(e) => setImg(e.target.value)}
-          style={{ padding: "8px" }}
-        />
-      ) : (
-        <input
-          type="file"
-          onChange={(e) => setImg(URL.createObjectURL(e.target.files[0]))}
-          style={{ color: "white" }}
-        />
-      )}
+      <input
+        type="text"
+        placeholder="/imagenes/NombreArchivo.jpg"
+        value={img}
+        onChange={(e) => setImg(e.target.value)}
+        style={{ padding: "8px" }}
+      />
+
+      <small style={{ color: "#bbb" }}>
+        Las imágenes locales deben estar dentro de public/imagenes.
+        También podés utilizar una URL externa.
+      </small>
 
       {img && (
         <img
           src={img}
-          alt="preview"
+          alt="Vista previa"
           style={{
-            width: "100px",
+            width: "120px",
             borderRadius: "5px",
             border: "1px solid #444",
+          }}
+          onError={(e) => {
+            e.currentTarget.style.display = "none";
+          }}
+          onLoad={(e) => {
+            e.currentTarget.style.display = "block";
           }}
         />
       )}
 
       <button
         type="submit"
+        disabled={guardando}
         style={{
-          backgroundColor: "#27ae60",
+          backgroundColor: guardando ? "#777" : "#27ae60",
           color: "white",
           padding: "12px",
           border: "none",
           borderRadius: "5px",
-          cursor: "pointer",
+          cursor: guardando ? "not-allowed" : "pointer",
           fontWeight: "bold",
         }}
       >
-        {productoAEditar ? "Guardar Cambios" : "Cargar Curso"}
+        {guardando
+          ? "Guardando..."
+          : productoAEditar
+            ? "Guardar Cambios"
+            : "Cargar Curso"}
       </button>
 
       {productoAEditar && (
@@ -184,4 +264,5 @@ const FormularioAdmin = ({
     </form>
   );
 };
+
 export default FormularioAdmin;

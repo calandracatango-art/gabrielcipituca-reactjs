@@ -1,8 +1,13 @@
+
 import { useState, useEffect } from "react";
 import { NavLink, Link } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import { FaMusic, FaBars, FaTimes } from "react-icons/fa";
-import { getFirestore, collection, getDocs } from "firebase/firestore";
+import {
+  getFirestore,
+  collection,
+  onSnapshot,
+} from "firebase/firestore";
 import { useAuth } from "../context/AuthContext";
 
 const Navbar = () => {
@@ -16,13 +21,24 @@ const Navbar = () => {
   useEffect(() => {
     const db = getFirestore();
     const colRef = collection(db, "servicios");
-    getDocs(colRef).then((snapshot) => {
-      const lista = snapshot.docs.map((doc) => ({
-        id: doc.id,
-        ...doc.data(),
-      }));
-      setServicios(lista);
-    });
+
+    const unsubscribe = onSnapshot(
+      colRef,
+      (snapshot) => {
+        const lista = snapshot.docs.map((documento) => ({
+          id: documento.id,
+          ...documento.data(),
+        }));
+
+        setServicios(lista);
+      },
+      (error) => {
+        console.error("Error al obtener servicios del Navbar:", error);
+        setServicios([]);
+      }
+    );
+
+    return () => unsubscribe();
   }, []);
 
   const linkStyle = {
@@ -32,6 +48,7 @@ const Navbar = () => {
     display: "block",
     transition: "0.3s",
   };
+
   const activeStyle = ({ isActive }) => ({
     ...linkStyle,
     color: isActive ? "#fff" : "#888",
@@ -85,6 +102,7 @@ const Navbar = () => {
           >
             <FaMusic />
           </div>
+
           <span style={{ color: "white", fontWeight: "bold" }}>
             GABRIEL CIPITUCA
           </span>
@@ -107,7 +125,11 @@ const Navbar = () => {
 
         <div
           className={`nav-links ${menuAbierto ? "open" : ""}`}
-          style={{ display: "flex", gap: "20px", alignItems: "center" }}
+          style={{
+            display: "flex",
+            gap: "20px",
+            alignItems: "center",
+          }}
         >
           <NavLink
             to="/"
@@ -118,9 +140,14 @@ const Navbar = () => {
           </NavLink>
 
           <div className="dropdown" style={{ position: "relative" }}>
-            <NavLink to="/cursos" style={activeStyle}>
+            <NavLink
+              to="/cursos"
+              style={activeStyle}
+              onClick={() => setMenuAbierto(false)}
+            >
               Cursos ▼
             </NavLink>
+
             <div
               className="submenu"
               style={{
@@ -163,6 +190,7 @@ const Navbar = () => {
               >
                 Gestión
               </NavLink>
+
               <NavLink
                 to="/admin/cupones"
                 style={activeStyle}
@@ -212,15 +240,15 @@ const Navbar = () => {
       <style>{`
         @media (max-width: 900px) {
           .menu-toggle { display: block !important; }
-          .nav-links { 
-            display: none !important; 
-            flex-direction: column; 
-            position: absolute; 
-            top: 100px; 
-            left: 0; 
-            width: 100%; 
-            background: #111; 
-            padding: 20px; 
+          .nav-links {
+            display: none !important;
+            flex-direction: column;
+            position: absolute;
+            top: 100px;
+            left: 0;
+            width: 100%;
+            background: #111;
+            padding: 20px;
             gap: 10px;
           }
           .nav-links.open { display: flex !important; }

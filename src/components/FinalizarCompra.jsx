@@ -1,50 +1,96 @@
+
 import { useState } from "react";
-import {
-  getFirestore,
-  collection,
-  addDoc,
-  serverTimestamp,
-} from "firebase/firestore";
 import { useCart } from "../context/CartContext";
 import { Link } from "react-router-dom";
 
+const API_URL = "https://proyecto-final-backend-nodejs.vercel.app/api/orders";
+
 const FinalizarCompra = () => {
-  const { cart, getCartTotal, clearCart } = useCart();
+  const { cart, clearCart } = useCart();
+
   const [nombre, setNombre] = useState("");
   const [email, setEmail] = useState("");
+  const [whatsapp, setWhatsapp] = useState("");
   const [ordenId, setOrdenId] = useState(null);
   const [cargando, setCargando] = useState(false);
+  const [error, setError] = useState("");
 
   const handleFinalizarCompra = async (e) => {
     e.preventDefault();
-    setCargando(true);
+    setError("");
 
-    const db = getFirestore();
-    const ordenesCollection = collection(db, "ordenes");
+    if (!cart || cart.length === 0) {
+      setError("El carrito está vacío.");
+      return;
+    }
+
+    setCargando(true);
 
     const nuevaOrden = {
       comprador: {
-        nombre: nombre || "Anónimo",
-        email: email || "Sin email",
+        nombre: nombre.trim(),
+        email: email.trim(),
+        whatsapp: whatsapp.trim(),
       },
       items: cart.map((p) => ({
-        id: p.id || "sin-id",
-        nombre: p.nombre || "Producto",
-        precio: p.precio || 0,
-        cantidad: p.quantity || 0,
+        id: String(p.id || p.firebaseId || ""),
+        cantidad: Number(p.quantity),
       })),
-      total: getCartTotal() || 0,
-      date: serverTimestamp(),
-      estado: "generada",
     };
 
+    if (nuevaOrden.items.some((item) => !item.id)) {
+      setError(
+        "No se pudo identificar uno de los servicios del carrito. Volvé al catálogo e intentá agregarlo nuevamente."
+      );
+      setCargando(false);
+      return;
+    }
+
     try {
-      const docRef = await addDoc(ordenesCollection, nuevaOrden);
-      setOrdenId(docRef.id);
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(nuevaOrden),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          data.error || "No se pudo registrar la orden."
+        );
+      }
+
+      if (!data.orden || !data.orden.id) {
+        throw new Error(
+          "El servidor no devolvió el ID de la orden."
+        );
+      }
+
+      const checkoutUrl = data.orden.mercadoPago?.checkoutUrl;
+
+      if (!checkoutUrl) {
+        throw new Error(
+          "La orden se creó, pero el servidor no devolvió el enlace de pago. Contactanos antes de volver a intentar la compra."
+        );
+      }
+
+      setOrdenId(data.orden.id);
+
       clearCart();
+
+      // Redirigir al checkout de Mercado Pago
+      window.location.href = checkoutUrl;
+
     } catch (error) {
-      console.error("Error al guardar en Firebase:", error);
-      alert("Error al procesar la compra. Revisa la consola (F12).");
+      console.error("Error al crear la orden:", error);
+
+      setError(
+        error.message || "Error de conexión con el servidor."
+      );
+
     } finally {
       setCargando(false);
     }
@@ -61,36 +107,19 @@ const FinalizarCompra = () => {
           margin: "auto",
         }}
       >
-        <h2 style={{ color: "#27ae60" }}>¡Gracias por tu compra!</h2>
-        <p>Tu orden ha sido registrada con éxito.</p>
-        <div
-          style={{
-            backgroundColor: "#161616",
-            padding: "20px",
-            borderRadius: "10px",
-            marginTop: "20px",
-          }}
-        >
-          <p>ID de seguimiento:</p>
-          <h3 style={{ color: "#e67e22", wordBreak: "break-all" }}>
-            {ordenId}
-          </h3>
-        </div>
+        <h2 style={{ color: "#27ae60" }}>
+          ¡Orden registrada!
+        </h2>
 
-        <Link
-          to="/cursos"
-          style={{
-            display: "inline-block",
-            marginTop: "30px",
-            padding: "15px 30px",
-            backgroundColor: "#e67e22",
-            color: "#fff",
-            textDecoration: "none",
-            borderRadius: "8px",
-            fontWeight: "bold",
-          }}
-        >
-          ← Volver al catálogo
+        <p>
+          Tu orden se registró correctamente.
+          Estamos redirigiéndote a Mercado Pago.
+        </p>
+
+        <p>ID de seguimiento: {ordenId}</p>
+
+        <Link to="/cursos">
+          Volver al catálogo
         </Link>
       </div>
     );
@@ -111,13 +140,17 @@ const FinalizarCompra = () => {
         border: "1px solid #333",
       }}
     >
-      <h2 style={{ textAlign: "center", color: "white" }}>Finalizar Compra</h2>
+      <h2 style={{ textAlign: "center", color: "white" }}>
+        Finalizar compra
+      </h2>
 
       <input
         type="text"
         placeholder="Nombre completo"
-        required
+        value={nombre}
         onChange={(e) => setNombre(e.target.value)}
+        required
+        maxLength={100}
         style={{
           padding: "12px",
           borderRadius: "5px",
@@ -130,8 +163,10 @@ const FinalizarCompra = () => {
       <input
         type="email"
         placeholder="Email"
-        required
+        value={email}
         onChange={(e) => setEmail(e.target.value)}
+        required
+        maxLength={254}
         style={{
           padding: "12px",
           borderRadius: "5px",
@@ -141,9 +176,40 @@ const FinalizarCompra = () => {
         }}
       />
 
+      <input
+        type="tel"
+        placeholder="WhatsApp (ej. +54 9 11 1234 5678)"
+        value={whatsapp}
+        onChange={(e) => setWhatsapp(e.target.value)}
+        required
+        maxLength={25}
+        style={{
+          padding: "12px",
+          borderRadius: "5px",
+          border: "1px solid #444",
+          backgroundColor: "#222",
+          color: "white",
+        }}
+      />
+
+      {error && (
+        <p
+          role="alert"
+          style={{
+            color: "#ff6b6b",
+            backgroundColor: "#2a1515",
+            padding: "12px",
+            borderRadius: "5px",
+            margin: 0,
+          }}
+        >
+          {error}
+        </p>
+      )}
+
       <button
         type="submit"
-        disabled={cargando}
+        disabled={cargando || cart.length === 0}
         style={{
           padding: "15px",
           background: cargando ? "#555" : "#e67e22",
@@ -155,7 +221,7 @@ const FinalizarCompra = () => {
           marginTop: "10px",
         }}
       >
-        {cargando ? "Procesando..." : "Confirmar Compra"}
+        {cargando ? "Registrando orden..." : "Confirmar orden"}
       </button>
     </form>
   );

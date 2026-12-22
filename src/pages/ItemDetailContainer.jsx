@@ -1,52 +1,46 @@
+
 import { useState, useEffect } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
-import {
-  doc,
-  getDoc,
-  collection,
-  query,
-  where,
-  getDocs,
-} from "firebase/firestore";
-import { db } from "../firebase/firebaseConfig";
 
 const ItemDetailContainer = () => {
   const { id } = useParams();
   const [producto, setProducto] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+
   const { addToCart } = useCart();
   const navigate = useNavigate();
 
   useEffect(() => {
     const fetchProducto = async () => {
       setLoading(true);
+      setError(false);
+
       try {
-        let docRef = doc(db, "servicios", id);
-        let docSnap = await getDoc(docRef);
+        const response = await fetch(
+          `http://localhost:3000/api/services/${id}`
+        );
 
-        if (!docSnap.exists()) {
-          const q = query(
-            collection(db, "servicios"),
-            where("id", "==", parseInt(id)),
-          );
-          const querySnapshot = await getDocs(q);
-          if (!querySnapshot.empty) {
-            docSnap = querySnapshot.docs[0];
-          }
-        }
-
-        if (docSnap.exists()) {
-          setProducto({ id: docSnap.id, ...docSnap.data() });
-        } else {
+        if (response.status === 404) {
           setProducto(null);
+          return;
         }
+
+        if (!response.ok) {
+          throw new Error("Error al obtener el servicio");
+        }
+
+        const data = await response.json();
+        setProducto(data);
       } catch (error) {
-        console.error("Error buscando producto:", error);
+        console.error("Error buscando servicio:", error);
+        setError(true);
       } finally {
         setLoading(false);
       }
     };
+
     fetchProducto();
   }, [id]);
 
@@ -56,6 +50,14 @@ const ItemDetailContainer = () => {
         Cargando...
       </h2>
     );
+
+  if (error)
+    return (
+      <h2 style={{ color: "white", textAlign: "center", marginTop: "100px" }}>
+        No se pudo cargar el servicio. Intentá nuevamente.
+      </h2>
+    );
+
   if (!producto)
     return (
       <h2 style={{ color: "white", textAlign: "center", marginTop: "100px" }}>
@@ -83,7 +85,6 @@ const ItemDetailContainer = () => {
           flexWrap: "wrap",
         }}
       >
-        
         <img
           src={producto.img}
           alt={producto.nombre}
@@ -105,9 +106,11 @@ const ItemDetailContainer = () => {
           <Link to="/cursos" style={{ color: "#27ae60" }}>
             ← Volver
           </Link>
+
           <h1>{producto.nombre}</h1>
           <p>{producto.descripcionLarga}</p>
           <h2>${producto.precio}</h2>
+
           <button
             onClick={() => {
               addToCart(producto, 1);
