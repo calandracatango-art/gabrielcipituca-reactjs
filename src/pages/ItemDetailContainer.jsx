@@ -3,6 +3,10 @@ import { useState, useEffect } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 
+const API_URL =
+  import.meta.env.VITE_API_URL ||
+  "https://proyecto-final-backend-nodejs.vercel.app";
+
 const ItemDetailContainer = () => {
   const { id } = useParams();
   const [producto, setProducto] = useState(null);
@@ -19,7 +23,7 @@ const ItemDetailContainer = () => {
 
       try {
         const response = await fetch(
-          `http://localhost:3000/api/services/${id}`
+          `${API_URL}/api/services/${id}`
         );
 
         if (response.status === 404) {
