@@ -1,10 +1,12 @@
+
 import { Link } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 
 const CardProducto = ({ producto }) => {
   const { cart, addToCart } = useCart();
 
-  const idProducto = (producto.id || producto.firebaseId)?.toString();
+  // Utilizar el ID real devuelto por la API de Node.
+  const idProducto = producto.id?.toString();
 
   const textoDescripcion =
     producto.descripcion ||
@@ -13,10 +15,26 @@ const CardProducto = ({ producto }) => {
     producto.info ||
     "";
 
+  // Buscar si el producto ya está en el carrito.
   const itemEnCarrito = cart?.find(
-    (item) => (item.id || item.firebaseId)?.toString() === idProducto,
+    (item) =>
+      (item.firebaseId || item.id)?.toString() === idProducto
   );
+
   const cantidad = itemEnCarrito ? itemEnCarrito.quantity : 0;
+
+  // Diagnóstico temporal: comparar los IDs de la tarjeta y del carrito.
+  console.log("COMPARACIÓN CARD:", {
+    nombre: producto.nombre,
+    idCard: idProducto,
+    productosEnCarrito: cart.map((item) => ({
+      nombre: item.nombre,
+      id: item.id,
+      firebaseId: item.firebaseId,
+      quantity: item.quantity,
+    })),
+    cantidad,
+  });
 
   return (
     <div
@@ -67,11 +85,21 @@ const CardProducto = ({ producto }) => {
         <img
           src={producto.img}
           alt={producto.nombre}
-          style={{ width: "100%", height: "100%", objectFit: "cover" }}
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+          }}
         />
       </div>
 
-      <h3 style={{ color: "#fff", fontSize: "1.3em", margin: "0 0 10px 0" }}>
+      <h3
+        style={{
+          color: "#fff",
+          fontSize: "1.3em",
+          margin: "0 0 10px 0",
+        }}
+      >
         {producto.nombre}
       </h3>
 
@@ -112,10 +140,15 @@ const CardProducto = ({ producto }) => {
         }}
       >
         <Link
-          to={`/producto/${idProducto}`}
-          style={{ flex: 1, textDecoration: "none" }}
+          to={idProducto ? `/producto/${idProducto}` : "#"}
+          style={{
+            flex: 1,
+            textDecoration: "none",
+            pointerEvents: idProducto ? "auto" : "none",
+          }}
         >
           <button
+            disabled={!idProducto}
             style={{
               width: "100%",
               padding: "10px",
@@ -123,12 +156,13 @@ const CardProducto = ({ producto }) => {
               border: "none",
               backgroundColor: "#333",
               color: "#fff",
-              cursor: "pointer",
+              cursor: idProducto ? "pointer" : "not-allowed",
             }}
           >
             Detalles
           </button>
         </Link>
+
         <button
           onClick={() => addToCart(producto, 1)}
           style={{

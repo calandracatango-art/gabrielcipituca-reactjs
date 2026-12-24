@@ -1,11 +1,18 @@
+
 import { Link } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 
 const Item = ({ prod }) => {
   const { cart, addToCart } = useCart();
+
+  // Priorizar el ID real del documento de Firestore.
+  const idProducto = (prod.firebaseId || prod.id)?.toString();
+
   const itemEnCarrito = cart.find(
-    (item) => item.id.toString() === prod.id.toString(),
+    (item) =>
+      (item.firebaseId || item.id)?.toString() === idProducto
   );
+
   const cantidad = itemEnCarrito ? itemEnCarrito.quantity : 0;
 
   return (
@@ -61,9 +68,16 @@ const Item = ({ prod }) => {
         />
       </div>
 
-      <h3 style={{ color: "#fff", fontSize: "1.3em", margin: "0 0 10px 0" }}>
+      <h3
+        style={{
+          color: "#fff",
+          fontSize: "1.3em",
+          margin: "0 0 10px 0",
+        }}
+      >
         {prod.nombre}
       </h3>
+
       <p
         style={{
           color: "#aaa",
@@ -75,6 +89,7 @@ const Item = ({ prod }) => {
       >
         {prod.descripcion}
       </p>
+
       <p
         style={{
           fontSize: "1.4em",
@@ -95,7 +110,7 @@ const Item = ({ prod }) => {
         }}
       >
         <Link
-          to={`/producto/${prod.id}`}
+          to={`/producto/${idProducto}`}
           style={{ flex: 1, textDecoration: "none" }}
         >
           <button
@@ -112,6 +127,7 @@ const Item = ({ prod }) => {
             Detalles
           </button>
         </Link>
+
         <button
           style={{
             flex: 1,

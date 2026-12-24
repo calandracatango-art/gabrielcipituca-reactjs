@@ -1,22 +1,45 @@
+
 import { useParams } from "react-router-dom";
 import Item from "../components/Item";
 import { useEffect, useState } from "react";
-import { collection, getDocs } from "firebase/firestore";
-import { db } from "../firebase/firebaseConfig";
+
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
 
 const Home = () => {
   const [productos, setProductos] = useState([]);
+  const [cargando, setCargando] = useState(true);
+  const [error, setError] = useState("");
+
   const { categoria } = useParams();
 
   useEffect(() => {
-    getDocs(collection(db, "servicios")).then((snapshot) => {
-      setProductos(snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() })));
-    });
+    const fetchProductos = async () => {
+      try {
+        setCargando(true);
+        setError("");
+
+        const response = await fetch(`${API_URL}/api/services`);
+
+        if (!response.ok) {
+          throw new Error("No se pudieron cargar los servicios.");
+        }
+
+        const data = await response.json();
+        setProductos(Array.isArray(data) ? data : []);
+      } catch (err) {
+        console.error("Error al obtener servicios:", err);
+        setError("No se pudieron cargar los cursos. Intentá nuevamente.");
+      } finally {
+        setCargando(false);
+      }
+    };
+
+    fetchProductos();
   }, []);
 
   const listaMostrada = categoria
     ? productos.filter(
-        (p) => p.categoria?.toLowerCase() === categoria.toLowerCase(),
+        (p) => p.categoria?.toLowerCase() === categoria.toLowerCase()
       )
     : [];
 
@@ -35,6 +58,7 @@ const Home = () => {
           >
             Bienvenidos a la Escuela de Música
           </h1>
+
           <p style={{ color: "#aaa", fontSize: "1.1em", marginBottom: "30px" }}>
             Transforma tu pasión por la música en una técnica profesional.
           </p>
@@ -65,11 +89,13 @@ const Home = () => {
               >
                 CLASE DE PRUEBA 🔥 GRATIS!
               </h2>
+
               <p
                 style={{ color: "#fff", fontSize: "1em", margin: "0 0 20px 0" }}
               >
                 Desde cualquier parte del mundo vía Zoom.
               </p>
+
               <a
                 href="https://wa.me/5491167572267"
                 target="_blank"
@@ -102,11 +128,19 @@ const Home = () => {
 
       {categoria && (
         <div className="grid-custom" style={{ marginTop: "40px" }}>
-          {listaMostrada.length > 0 ? (
-            listaMostrada.map((prod) => <Item key={prod.id} prod={prod} />)
-          ) : (
+          {cargando ? (
             <p style={{ color: "white", textAlign: "center" }}>
               Cargando cursos de esta categoría...
+            </p>
+          ) : error ? (
+            <p style={{ color: "#e74c3c", textAlign: "center" }}>{error}</p>
+          ) : listaMostrada.length > 0 ? (
+            listaMostrada.map((prod) => (
+              <Item key={prod.id} prod={prod} />
+            ))
+          ) : (
+            <p style={{ color: "white", textAlign: "center" }}>
+              No hay cursos disponibles en esta categoría.
             </p>
           )}
         </div>

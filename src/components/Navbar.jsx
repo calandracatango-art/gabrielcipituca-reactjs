@@ -3,12 +3,9 @@ import { useState, useEffect } from "react";
 import { NavLink, Link } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import { FaMusic, FaBars, FaTimes } from "react-icons/fa";
-import {
-  getFirestore,
-  collection,
-  onSnapshot,
-} from "firebase/firestore";
 import { useAuth } from "../context/AuthContext";
+
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
 
 const Navbar = () => {
   const { getCartQuantity } = useCart();
@@ -19,26 +16,23 @@ const Navbar = () => {
   const [menuAbierto, setMenuAbierto] = useState(false);
 
   useEffect(() => {
-    const db = getFirestore();
-    const colRef = collection(db, "servicios");
+    const fetchServicios = async () => {
+      try {
+        const response = await fetch(`${API_URL}/api/services`);
 
-    const unsubscribe = onSnapshot(
-      colRef,
-      (snapshot) => {
-        const lista = snapshot.docs.map((documento) => ({
-          id: documento.id,
-          ...documento.data(),
-        }));
+        if (!response.ok) {
+          throw new Error("No se pudieron cargar los servicios.");
+        }
 
-        setServicios(lista);
-      },
-      (error) => {
+        const data = await response.json();
+        setServicios(Array.isArray(data) ? data : []);
+      } catch (error) {
         console.error("Error al obtener servicios del Navbar:", error);
         setServicios([]);
       }
-    );
+    };
 
-    return () => unsubscribe();
+    fetchServicios();
   }, []);
 
   const linkStyle = {
@@ -144,7 +138,7 @@ const Navbar = () => {
               to="/cursos"
               style={activeStyle}
               onClick={() => setMenuAbierto(false)}
-            >
+          >
               Cursos ▼
             </NavLink>
 

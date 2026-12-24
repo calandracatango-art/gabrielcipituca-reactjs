@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import { useAuth } from "../context/AuthContext";
 import FormularioAdmin from "../components/FormularioAdmin";
 
-const API_URL = "http://localhost:3000/api/services";
+const API_URL = `${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/services`;
 
 const Gestion = () => {
   const [servicios, setServicios] = useState([]);

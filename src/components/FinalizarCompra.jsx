@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useCart } from "../context/CartContext";
 import { Link } from "react-router-dom";
 
-const API_URL = "https://proyecto-final-backend-nodejs.vercel.app/api/orders";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
 
 const FinalizarCompra = () => {
   const { cart, clearCart } = useCart();
@@ -33,7 +33,7 @@ const FinalizarCompra = () => {
         whatsapp: whatsapp.trim(),
       },
       items: cart.map((p) => ({
-        id: String(p.id || p.firebaseId || ""),
+        id: String(p.firebaseId || p.id || ""),
         cantidad: Number(p.quantity),
       })),
     };
@@ -47,7 +47,7 @@ const FinalizarCompra = () => {
     }
 
     try {
-      const response = await fetch(API_URL, {
+      const response = await fetch(`${API_URL}/api/orders`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -81,7 +81,7 @@ const FinalizarCompra = () => {
 
       clearCart();
 
-      // Redirigir al checkout de Mercado Pago
+      // Redirigir al checkout de Mercado Pago.
       window.location.href = checkoutUrl;
 
     } catch (error) {

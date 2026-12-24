@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import { useAuth } from "../context/AuthContext";
 
-const API_URL = "http://localhost:3000/api/services";
+const API_URL = `${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/services`;
 
 const FormularioAdmin = ({
   productoAEditar,
@@ -266,3 +266,4 @@ const FormularioAdmin = ({
 };
 
 export default FormularioAdmin;
+

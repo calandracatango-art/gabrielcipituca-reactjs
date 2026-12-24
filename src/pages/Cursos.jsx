@@ -1,20 +1,36 @@
+
 import { useEffect, useState } from "react";
-import { collection, getDocs } from "firebase/firestore";
-import { db } from "../firebase/firebaseConfig";
 import CardProducto from "../components/CardProducto";
+
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
 
 const Cursos = () => {
   const [productos, setProductos] = useState([]);
+  const [cargando, setCargando] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     const fetchProductos = async () => {
-      const querySnapshot = await getDocs(collection(db, "servicios"));
-      const data = querySnapshot.docs.map((doc) => ({
-        firebaseId: doc.id,
-        ...doc.data(),
-      }));
-      setProductos(data);
+      try {
+        setCargando(true);
+        setError("");
+
+        const response = await fetch(`${API_URL}/api/services`);
+
+        if (!response.ok) {
+          throw new Error("No se pudieron cargar los cursos.");
+        }
+
+        const data = await response.json();
+        setProductos(data);
+      } catch (err) {
+        console.error("Error al obtener servicios:", err);
+        setError("No se pudieron cargar los cursos. Intentá nuevamente.");
+      } finally {
+        setCargando(false);
+      }
     };
+
     fetchProductos();
   }, []);
 
@@ -39,12 +55,19 @@ const Cursos = () => {
           padding: "0 20px 50px 20px",
         }}
       >
-        {productos.length > 0 ? (
+        {cargando ? (
+          <p style={{ textAlign: "center" }}>Cargando cursos...</p>
+        ) : error ? (
+          <p style={{ textAlign: "center", color: "#e74c3c" }}>{error}</p>
+        ) : productos.length > 0 ? (
           productos.map((prod) => (
-            <CardProducto key={prod.firebaseId} producto={prod} />
+            <CardProducto
+              key={prod.id || prod.firebaseId}
+              producto={prod}
+            />
           ))
         ) : (
-          <p style={{ textAlign: "center" }}>Cargando cursos...</p>
+          <p style={{ textAlign: "center" }}>No hay cursos disponibles.</p>
         )}
       </div>
     </div>
